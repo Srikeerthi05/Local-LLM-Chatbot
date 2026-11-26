@@ -1,0 +1,35 @@
+
+import requests
+import json
+url = "http://localhost:11434/api/chat"
+
+print("Welcome to the chatbot! Type 'exit' to quit.")
+messages=[]
+while True:
+    question = input("You: ")
+
+    if question.lower() == "exit":
+        print("Bot: Bye! See you again soon!")
+        break
+
+    messages.append({
+    "role": "user",
+    "content": question
+    })
+
+    payload = {
+        "model": "qwen2.5:1.5b",
+        "messages": messages,
+        "stream": True
+    }       
+
+    response = requests.post(url, json=payload, timeout=180)
+    data = response.json()
+
+    answer = data["message"]["content"]
+    messages.append({
+        "role": "assistant",
+        "content": answer
+    })
+    print("Bot:", answer)
+    print()
